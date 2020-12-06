@@ -22,6 +22,16 @@ Note that you can't perform these actions while moving.
 
 For a full list, see [[Tiles]].
 
+[[/tiles/floor.png|Floor]] [[/tiles/wall.png|Wall]]
+
+The most basic building blocks of almost all levels are floor and walls.
+
+[[/tiles/heart.png|Heart]] [[/tiles/socket.png|Socket]] [[/tiles/exit.png|Exit]]
+
+Every level has a number of hearts (possibly zero).  When you've collected at least that many, you can make your way through the socket and into the exit!
+
+_(work in progress)_
+
 # Winning and losing
 
 The goal is to reach an exit.  Many levels guard the exit with a heart socket, which you can only pass if you've collected enough hearts.
