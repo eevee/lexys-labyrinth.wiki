@@ -1,4 +1,4 @@
-This page is about aesthetic or plot differences.  For gritty gameplay differences, see [[Compatibility]].
+This page is about aesthetic or plot differences.  For new functionality not present in the original games, see [[Extensions]].  For how LL handles bugs and gameplay differences between CC versions, see [[Compatibility]].
 
 The hints within levels are built into those levels, and their authors naturally assumed you're playing Chip's Challenge.  Since Lexy's Labyrinth uses its own tileset, those hints may sometimes refer to objects or the plot in confusing ways.  This page lists the glaring differences.
 
