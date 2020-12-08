@@ -14,6 +14,8 @@ Lexy's Labyrinth is not approved of, endorsed by, assisted with, or in any way r
 
 * [[Tiles]] — A full list of all the objects you might encounter.
 
+* [[Known Broken Levels]] — Unfortunately, a couple levels are broken for tricky compatibility reasons, so don't feel too bad if you can't beat them.  No one else can, either.
+
 * [[Aesthetic Differences]] — Levels sometimes contain hints that reference tiles or plot elements which are different in Lexy's Labyrinth.  This should alleviate any confusion.
 
 ## For experts
