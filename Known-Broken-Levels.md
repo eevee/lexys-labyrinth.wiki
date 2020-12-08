@@ -30,7 +30,9 @@ As the block is deliberately placed to prevent the player from advancing if it h
 
 Just past the socket is a small hallway with a green button on one end, a green toggle wall and red key on the other, and a ball bouncing back and forth.  The idea is to sneak in as the ball is moving north, grab the key, wait for the ball to bounce off the toggle wall, and then escape as soon as it hits the green button again.
 
-In CC2, this move is impossible; there is not enough time to get out of the hallway before the ball collides with you.  In fact, I'm not sure why this _is_ possible in Lynx, even with a reading of the Tile World source code.
+In CC2, this move is impossible; there is not enough time to get out of the hallway before the ball collides with you.  Lynx handles movement in a fundamentally different way that happens to put the player a single tic ahead of the ball, giving them just enough time to escape.
+
+(For the curious: in Lynx, each actor gets a movement turn, during which they start moving (if not already doing so), continue moving, then land on a tile.  Thus, the ball continues onto the button, presses it, and doesn't get a chance to start moving again until next tic; the player, meanwhile, gets to start moving when their turn comes later in the same tic, so they're a tic ahead.  In CC2, the "continue" and "land" parts happen in an entirely separate pass at the start of the tic, so the ball lands on the button, and then _both_ the ball and player get the opportunity to start moving, which keeps them in sync.)
 
 ## CCLP4 #56 ([Fireworks Factory](https://wiki.bitbusters.club/Fireworks_Factory))
 
