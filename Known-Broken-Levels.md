@@ -59,11 +59,3 @@ The Steam release of Chip's Challenge 1 (which runs on the CC2 engine) adds a wa
 On the left side of the level is a block of chips surrounded by a swarm of bugs.  The bugs are too closely packed together to proceed in a line as placed, so they exhibit some chaotic behavior before stabilizing.  On both MS and Lynx (albeit differently), the stable pattern proceeds clockwise, with the bugs following along the outer wall.  Unfortunately, in LL, the stable behavior has the bugs circling counter-clockwise around the _chips/hearts_, so collecting all of them is much more difficult and may be impossible.  (Perhaps a block from the cloner at the beginning could be brought into this area somehow?)
 
 CC2 exhibits the same behavior with a similar setup, though it's not clear to me what precisely is causing the difference.
-
-## CCLP3 #78 ([Slide Show](https://wiki.bitbusters.club/Slide_Show))
-
-The room in the middle right has a ball repeatedly activating a glider cloner.  The glider circles around an ice rink and is _exactly_ timed to block the cloner the next time the ball hits it, so only one glider will ever be spawned.
-
-In LL, this timing is off by a single tic, and a large number of gliders can spawn, making this area vastly more difficult.
-
-MS, Lynx, and CC2 all behave the same way here, so this appears to be a bug in LL, but the cause is unclear.
