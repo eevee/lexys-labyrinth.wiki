@@ -1,16 +1,12 @@
-# The problem
-
 There are three different canonical versions of Chip's Challenge:
 
 - Chip's Challenge for the Atari Lynx, the original game, referred to as _Lynx_.
-
 - Chip's Challenge for Windows, a port made independently by Microsoft, referred to as _MS_.
+- Chip's Challenge 2 for Windows, a sequel made by the original developer and eventually released on Steam, referred to as _CC2_ or sometimes _Steam_.
 
-- Chip's Challenge 2 for Windows, a sequel made by the original developer and eventually released on Steam, thus referred to as _Steam_.
+Steam and Lynx play very similarly, but do have the occasional differences.  MS appears similar enough on the surface, but it deviates in a number of ways, some of which are deeply fundamental and can't really be emulated.  That wouldn't be a problem, except that MS CC was the canonical version of the game for a long time, so a lot of community levels were designed for it.  Later on the community created Tile World, a CC1 emulator that could emulate either MS or Lynx, and the community shifted more towards using Lynx rules, but use of MS persists to this day.
 
-Steam and Lynx play very similarly, which makes sense since they have the same author, but they do have the occasional difference.  MS appears similar enough on the surface, but unfortunately it deviates in a number of ways, some of which are deeply fundamental and can't really be emulated.  That wouldn't be a problem, except that MS CC was the canonical version of the game for a long time, so a lot of community levels were designed for it.  Later on the community created Tile World, a CC1 emulator that could emulate either MS or Lynx, and the community shifted more towards using Lynx rules, but use of MS persists to this day.
-
-Lexy's Labyrinth is designed to target Chip's Challenge 2, _but_ it still attempts to play the vast existing collection of community levels made for MS.  That raises several questions:
+Lexy's Labyrinth is designed to target Chip's Challenge 2, _but_ it still aims to play the vast existing collection of community levels made for MS.  That raises several questions:
 
 - How hard should LL try to support levels designed around oddball MS behaviors?
 - How hard should LL try to support levels designed around Lynx behaviors that happened to change in CC2?
