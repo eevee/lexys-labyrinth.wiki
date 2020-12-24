@@ -4,9 +4,9 @@ Welcome!  This is documentation for Lexy's Labyrinth, both for players and level
 
 ## What is this?
 
-This is an emulator for Chip's Challenge, a classic puzzle game for the Atari Lynx (though much better known by its early Windows port).  It can load and play levels and level sets for Chip's Challenge 1 _or_ Chip's Challenge 2, though work on the latter is still ongoing.
+This is an emulator for Chip's Challenge, a classic puzzle game for the Atari Lynx (though much better known by its early Windows port).  It can load and play levels and level sets for Chip's Challenge 1 _or_ Chip's Challenge 2.
 
-Lexy's Labyrinth is not approved of, endorsed by, assisted with, or in any way related to Chip's Challenge, its developer Chuck Somerville, its publisher Niffler, or its parasitic rightsholder Alpha Omega Productions.
+Lexy's Labyrinth is **not** approved of, endorsed by, assisted with, or in any way related to Chip's Challenge, its original developer Chuck Sommerville, its publisher Niffler, or its parasitic rightsholder Alpha Omega Productions.
 
 ## For players
 
