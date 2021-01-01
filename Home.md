@@ -20,6 +20,8 @@ Lexy's Labyrinth is **not** approved of, endorsed by, assisted with, or in any w
 
 * [[How To Play]] — A basic rundown for those completely new to the series.
 
+* [[Loading Levels]] — What's supported, how to play the original levels, where to get more, etc.
+
 * [[Tiles]] — A full list of all the objects you might encounter.
 
 * [[Known Broken Levels]] — Unfortunately, a couple levels are broken for tricky compatibility reasons, so don't feel too bad if you can't beat them.  No one else can, either.
