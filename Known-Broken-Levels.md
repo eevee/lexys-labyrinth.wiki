@@ -52,6 +52,14 @@ Near the upper right is a contraption where the player presses a brown button, r
 
 The Steam release of Chip's Challenge 1 (which runs on the CC2 engine) adds a water tile which kills the ball after it activates the cloner, thus fixing the level.
 
+## Chip's Challenge 2 #166 ([Quadro](https://wiki.bitbusters.club/Quadro))
+
+Chip's Challenge 2 runs at 60 FPS and simply enforces that most objects can only initiate a move every third frame to preserve the 20 FPS design of the original game; one exception to this is that force floors apply every frame.
+
+The main feature of this level is a timed mechanism that releases four fireballs.  Unfortunately, the timer goes off during an "off frame" and only opens the purple switch doors for a single frame.  This isn't a problem for CC2, but it _is_ a problem for Lexy's Labyrinth, which runs at a faithful 20 FPS and will never free the fireballs.
+
+The level works in Steam compatibility mode, but it's not clear how to fudge this to work under the default rules.
+
 # Mostly impossible
 
 ## CCLXP2 #54 ([Killer Rooms](https://wiki.bitbusters.club/Killer_Rooms) \*)
