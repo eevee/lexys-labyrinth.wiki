@@ -47,19 +47,6 @@ The default Lexy ruleset is _very_ similar to the Steam ruleset, and can even su
 For full details, see the descriptions of the compatibility flags that are turned on in the Steam modes.  (Lexy mode has all flags turned off.)
 
 
-
-
-The game runs at 20 tics per second, like the Lynx version, rather than Steam's 60 FPS.  (Wiring updates three times per tic, so circuits still run at the intended speed.)  This makes the game run more efficiently, fixes some visual artifacts like the jitter when pushing a block, and avoids an obscure issue in Steam where a player can become unable to step off of force floors.
-
-The hook has been simplified.  In Steam, the hook activates while the player is deciding where to move, so it can prevent the player from moving at all (e.g. when trying to walk away from a block that's still in motion).  In Lexy mode, the hook activates as the player is actually moving, so it can never prevent you from moving.  As a result, "hook slapping" (pulling a block perpendicular to your movement) and "monster hooking" are not possible.
-
-Blue tanks on clone machines ignore blue button presses.  In Steam, the next cloned tank would come out of the cloner, immediately turn around, and stop.  This seems like an oversight from a quality-of-life change made from Lynx, and the behavior is highly unintuitive.
-
-If the player starts the level standing on top of a bomb/mine, nothing happens, rather than the player instantly losing.  This improves compatibility with CC1 levels and doesn't seem like a useful construction.
-
-The main loop is slightly different.  Lynx and Steam have a decision phase, then an action phase (in which each actor moves, then cools down).  Lexy mode has a decision phase, then a movement phase, then a _separate_ cooldown phase.  This rarely matters, but I think it avoids a couple cases where interactions depend on actor order.
-
-
 # Individual compatibility flags
 
 ## Level loading
@@ -122,13 +109,21 @@ Obey the Steam behavior for mines even for players, by blowing them up and faili
 ### Player pulls blocks at decision time
 `use_legacy_hooking` — Steam (strict only)
 
+Replicate Steam's somewhat unintuitive hook behavior, which allows the hook to catch on a moving object and prevent the hook holder from moving at all.  Also restores the ability to hook slap or hook a monster.
+
 ### Emulate spring mining
 `emulate_spring_mining` — Steam (strict only)
 
-## Monsters
+Restore a Steam bug where the player can push a block off of a recessed wall and follow along behind it, resulting in the player walking directly onto a solid wall.
 
 ### Blue tanks and teeth can push ice blocks
 `tanks_teeth_push_ice_blocks` — MS
+
+Allow blue tanks and teeth to push ice blocks, as they could in the ice block implementation provided by the [`pgchip`](https://davidstolp.com/old/chips/patches/pgchip.html) patch.
+
+Note that this does not fully recreate the pgchip ice block behavior; see #34.
+
+## Monsters
 
 ### Blue tanks ignore blue buttons while sliding
 `sliding_tanks_ignore_button` — Lynx
