@@ -1,47 +1,41 @@
-**Welcome** to Lexy's Labyrinth, an open source puzzle game that aspires to exactly emulate the behavior of the Atari classic [**Chip's Challenge**®](https://en.wikipedia.org/wiki/Chip%27s_Challenge)¹ and its sequel.  It's been lovingly crafted from scratch with completely new art, sounds, and music; it lets you undo your mistakes; and it's the _only_ way to play Chip's Challenge 2 levels on Linux, Mac, or a phone!
+**Welcome** to Lexy's Labyrinth, an open source puzzle game that emulates beloved classic [**Chip's Challenge**®](https://en.wikipedia.org/wiki/Chip%27s_Challenge)¹ and its long-delayed sequel, **Chip's Challenge**® 2.  It's been lovingly crafted from scratch with completely new art, sounds, and music; it lets you undo your mistakes; and it's the _only_ way to play Chip's Challenge 2 levels on Linux, Mac, or a phone!
 
-You can dive right in with one of the built-in level packs; load and play any levels you've got lying around; or brave the level editor and make a few of your own.  Or if you _really_ like reading, you can keep doing that.
+You can dive right in with one of the built-in level packs; load and play any levels you've got lying around; or brave the level editor and make a few of your own.  Or if you enjoy reading, you can keep doing that.
 
 
-# What is this?
+# What this is
 
-This is a fan-made emulator for **Chip's Challenge**®¹, a classic puzzle game for the Atari Lynx (though much better known by its early Windows port).  It can load and play levels and level sets for Chip's Challenge 1 _or_ Chip's Challenge 2.
+Chip's Challenge has a rocky history.  The original game was made for the ill-fated Atari lynx handheld, largely forgotten by history.  It was better known by its Microsoft Windows port, which is nostalgic for a great number of us who grew up with it — but that port was clumsy to control, poorly implemented the game rules, and no longer runs on modern Windows.  A sequel was made in the early 2000's, but it became entangled in ownership issues and wasn't published until 2015 — and doesn't work in Wine (or very well on Windows).  A huge backlog of user-created levels for Chip's Challenge 1 exist, but they can't be loaded by the modern Steam version of Chip's Challenge 1, leaving them in an awkward limbo.  And it seems unlikely there will ever be another installment.
 
-If you've never even heard of Chip's Challenge before, its [Wikipedia article](https://en.wikipedia.org/wiki/Chip%27s_Challenge) briefly describes its history, but the short version is: it's a tile-based puzzle game where you collect keys, open doors, dodge monsters, collect ~~chips~~ hearts, and try to get to the exit in one piece.
+Lexy's Labyrinth is a fan-made attempt to breathe life back into the series by bridging some of these gaps.  It emulates the rules of Chip's Challenge 2 and fixes some frustrating bugs — but it also supports stricter adherence to the Steam rules, the original Lynx rules, or a rough attempt at the Microsoft rules.  It can load and play levels designed for both Chip's Challenge 1 and Chip's Challenge 2, so all of those user-created levels can be played for free, right in a web browser, anywhere, on any platform.  And it has a level editor built right in, so you can try designing your own levels, playtest them with a click, and share them with a link.
 
-The actual Chip's Challenge games are still available on Steam: [Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/) is free, and [Chip's Challenge 2](https://store.steampowered.com/app/348300/Chips_Challenge_2/) is $5 last time I checked.  You can load and play their levels in Lexy's Labyrinth, if you like.
+I hope you enjoy!  See [[Features]] for more.
 
-The original games are published by a tiny studio called [Niffler](http://www.niffler.co.uk/), and also have a spiritual sequel [Chuck's Challenge 3D](https://store.steampowered.com/app/262590/Chucks_Challenge_3D_2020/) (which Lexy's Labyrinth does _not_ emulate), named for the original designer, Chuck Sommerville.
+# Caveats
+
+For a variety of legal, aesthetic, and game design reasons, Lexy's Labyrinth has a tileset that doesn't quite match the original Chip's Challenge theming.  Most notably, Chip McCallahan has become a fox named Lexy, and the computer chips have become hearts.  This may cause some confusion when reading hints (which are embedded in levels), as they're likely to refer to objects by their Chip's Challenge names.  See [[Aesthetic Differences]] for a complete list.
+
+Because Lexy's Labyrinth tries to paper over the difference between several versions of the game, it's possible that some levels won't function correctly under the default rules.  Sorry!  See [[Known Broken Levels]] for known issues with the official levels and CCLPs.
+
+The Microsoft port was incredibly buggy in ways that are very difficult to replicate, so it's unlikely the MS emulation will ever be faithful.  It mostly focuses on overt functional differences, like monsters running into fire.
+
+_No_ ruleset is perfectly emulated at present, and so speedrun attempts performed in Lexy's Labyrinth are **not** considered scoreboard legal by the community.
+
+Chip's Challenge 2 is a complex game, and weird things may happen that nonetheless are correct behavior.
+
+# Now what?
+
+If you want to **play** — you might want to know [[How To Play]], read about [[Loading Levels]], or peruse the full list of [[Tiles]].  Or you could skip all that and dive right in with the Lexy's Lessons pack, which attempts to show you every single Chip's Challenge 2 tile.
+
+If you want to **design levels** — I haven't written about that yet!
+
+If you're a **speedrunner** or **advanced player** — Still not scoreboard legal, but check out the [[Compatibility]] options or [[Extensions]].
+
+If you want to support the original rightsholders (or, at least, play the original levels), [Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/) is free on Steam, and [Chip's Challenge 2](https://store.steampowered.com/app/348300/Chips_Challenge_2/) is $5 last time I checked.  Lexy's Labyrinth can [[load and play|Loading Levels]] the levels from the commercial releases, if you prefer playing them that way.
+
+The original games are published by a tiny studio called [Niffler](http://www.niffler.co.uk/), and also have a spiritual sequel [Chuck's Challenge 3D](https://store.steampowered.com/app/262590/Chucks_Challenge_3D_2020/), named for the original designer, Chuck Sommerville.  (Lexy's Labyrinth does _not_ emulate CC3D, but it does have experimental support for some of the tiles.)
 
 Lexy's Labyrinth is an independent project with absolutely no connection to any of these rightsholders.
-
-
-# For players
-
-* [[How To Play]] — A basic rundown for those completely new to the series.
-
-* [[Loading Levels]] — What's supported, how to play the original levels, where to get more, etc.
-
-* [[Tiles]] — A full list of all the objects you might encounter.
-
-* [[Known Broken Levels]] — Unfortunately, a couple levels are broken for tricky compatibility reasons, so don't feel too bad if you can't beat them.  No one else can, either.
-
-* [[Aesthetic Differences]] — Levels designed for Chip's Challenge sometimes contain hints that reference tiles or plot elements which are different in Lexy's Labyrinth.  This should alleviate any confusion.
-
-
-# For experts
-
-* [[Compatibility]] — Gameplay differences between (and bugs in) various incarnations of Chip's Challenge, and how Lexy's Labyrinth attempts to handle them.
-
-* [[Extensions]] — New functionality that doesn't exist in canonical Chip's Challenge.
-
-* Did you know there's a debug mode?  Click the Lexy logo in the bottom left!
-
-
-# For level designers
-
-The editor is still quite rough, but you're welcome to give it a try and tell me how it's treating you.
-
 
 # See also
 
