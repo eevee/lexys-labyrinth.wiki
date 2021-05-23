@@ -34,14 +34,6 @@ In CC2, this move is impossible; there is not enough time to get out of the hall
 
 (For the curious: in Lynx, each actor gets a movement turn, during which they start moving (if not already doing so), continue moving, then land on a tile.  Thus, the ball continues onto the button, presses it, and doesn't get a chance to start moving again until next tic; the player, meanwhile, gets to start moving when their turn comes later in the same tic, so they're a tic ahead.  In CC2, the "continue" and "land" parts happen in an entirely separate pass at the start of the tic, so the ball lands on the button, and then _both_ the ball and player get the opportunity to start moving, which keeps them in sync.)
 
-## CCLP4 #56 ([Fireworks Factory](https://wiki.bitbusters.club/Fireworks_Factory))
-
-Under Lynx rules, an actor in an open trap is automatically ejected in its facing direction — even if the trap was open when the actor stepped onto it.  This is treated like a slide, so if the actor can't leave the trap in that direction, it becomes unable to move until it can.  (This doesn't apply to the player, who is allowed to turn even while in a _closed_ trap.)  Under CC2 rules, actors are still ejected from traps if the trap opens _while_ they were in it, but an open trap otherwise acts like regular floor.
-
-This level has a row of traps near the top and a number of red buttons that spawn blocks to hold the traps open.  After this is done, a fireball cloner activates, and it relies on the first fireball turning right, going north into the leftmost trap, and getting stuck facing a recessed wall.  This would created a corner, so all other fireballs turn _left_ instead of right and ultimately drown.
-
-Unfortunately, under CC2 rules, the first fireball is allowed to simply turn right again and continue on through the row of traps, ultimately making a circle.  Later fireballs aren't redirected, so this entire area will clog up and become impassable.
-
 ## CCLP4 #69 ([Ball in an Awkward Place](https://wiki.bitbusters.club/Ball_in_an_Awkward_Place))
 
 Near the start of the level, after acquiring two red keys, you end up with two balls bouncing vertically in a path that includes an open trap.  Similar to Fireworks Factory, the intended result is that one ball passes the trap, then the next one enters the trap and gets blocked by the first, resulting in both being stuck permanently.  Under CC2 rules, they are free to bounce indefinitely, and there's not enough free space to get past them.
@@ -52,18 +44,19 @@ Near the upper right is a contraption where the player presses a brown button, r
 
 The Steam release of Chip's Challenge 1 (which runs on the CC2 engine) adds a water tile which kills the ball after it activates the cloner, thus fixing the level.
 
-## Chip's Challenge 2 #166 ([Quadro](https://wiki.bitbusters.club/Quadro))
-
-Chip's Challenge 2 runs at 60 FPS and simply enforces that most objects can only initiate a move every third frame to preserve the 20 FPS design of the original game; one exception to this is that force floors apply every frame.
-
-The main feature of this level is a timed mechanism that releases four fireballs.  Unfortunately, the timer goes off during an "off frame" and only opens the purple switch doors for a single frame.  This isn't a problem for CC2, but it _is_ a problem for Lexy's Labyrinth, which runs at a faithful 20 FPS and will never free the fireballs.
-
-The level works in Steam compatibility mode, but it's not clear how to fudge this to work under the default rules.
-
-# Mostly impossible
+# More difficult
 
 ## CCLXP2 #54 ([Killer Rooms](https://wiki.bitbusters.club/Killer_Rooms) \*)
 
 On the left side of the level is a block of chips surrounded by a swarm of bugs.  The bugs are too closely packed together to proceed in a line as placed, so they exhibit some chaotic behavior before stabilizing.  On both MS and Lynx (albeit differently), the stable pattern proceeds clockwise, with the bugs following along the outer wall.  Unfortunately, in LL, the stable behavior has the bugs circling counter-clockwise around the _chips/hearts_, so collecting all of them is much more difficult and may be impossible.  (Perhaps a block from the cloner at the beginning could be brought into this area somehow?)
 
 CC2 exhibits the same behavior with a similar setup, though it's not clear to me what precisely is causing the difference.
+
+## CCLP4 #56 ([Fireworks Factory](https://wiki.bitbusters.club/Fireworks_Factory))
+
+Under Lynx rules, an actor in an open trap is automatically ejected in its facing direction — even if the trap was open when the actor stepped onto it.  This is a compulsory move, so if the actor can't leave the trap in that direction, it can't move at all.  (This doesn't apply to the player, who is allowed to turn even while in a _closed_ trap.)  Under CC2 rules, actors are still ejected from traps if the trap opens _while_ they were in it, but an open trap otherwise acts like regular floor.
+
+This level has a row of traps near the top and a number of red buttons that spawn blocks to hold the traps open.  After this is done, a fireball cloner activates, and it relies on the first fireball turning right, going north into the leftmost trap, and getting stuck facing a recessed wall.  This would created a corner, so all other fireballs turn _left_ instead of right and ultimately detonate a number of mines.
+
+Unfortunately, under CC2 rules, the first fireball is allowed to simply turn right again and continue on through the row of traps, ultimately making a loop.  The level _is_ still possible, but it requires waiting for several minutes for the upper area to clog with enough fireballs that several of them get redirected southwards and into the mines as intended.
+
