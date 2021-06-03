@@ -48,7 +48,9 @@ The Steam release of Chip's Challenge 1 (which runs on the CC2 engine) adds a wa
 
 ## CCLXP2 #54 ([Killer Rooms](https://wiki.bitbusters.club/Killer_Rooms) \*)
 
-On the left side of the level is a block of chips surrounded by a swarm of bugs.  The bugs are too closely packed together to proceed in a line as placed, so they exhibit some chaotic behavior before stabilizing.  On both MS and Lynx (albeit differently), the stable pattern proceeds clockwise, with the bugs following along the outer wall.  Unfortunately, in LL, the stable behavior has the bugs circling counter-clockwise around the _chips/hearts_, so collecting all of them is much more difficult and may be impossible.  (Perhaps a block from the cloner at the beginning could be brought into this area somehow?)
+On the left side of the level is a block of chips surrounded by a swarm of bugs.  The bugs are too closely packed together to proceed in a line as placed, so they exhibit some chaotic behavior before stabilizing.  On both MS and Lynx (albeit differently), the stable pattern proceeds clockwise, with the bugs following along the outer wall.  Unfortunately, in LL, the stable behavior has the bugs circling counter-clockwise around the _chips/hearts_, so naïvely collecting them is impossible — once only two hearts remain, there won't be enough room left in the swarm to swipe one without being hit.
+
+That said, the bugs _can_ be disrupted and the level beaten, but it requires slightly more thought (and timing) than the designer intended.
 
 CC2 exhibits the same behavior with a similar setup, though it's not clear to me what precisely is causing the difference.
 
