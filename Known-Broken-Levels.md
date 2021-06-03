@@ -1,4 +1,4 @@
-These levels are known to be unbeatable on Lexy's Labyrinth for reasons that are difficult to fix, generally because of a subtle change in behavior between Lynx and CC2 (see [[Compatibility]]).
+These levels are known to be unbeatable on Lexy's Labyrinth for reasons that are difficult to fix, generally because of a subtle change in behavior between Lynx and CC2 (see [[Compatibility]]).  Playing them with Lynx compatibility will generally fix them.
 
 As LL targets CC2 behavior (which is similar to Lynx), levels that are designed for MS and also unbeatable under Lynx rules are not listed here.
 
@@ -34,9 +34,17 @@ In CC2, this move is impossible; there is not enough time to get out of the hall
 
 (For the curious: in Lynx, each actor gets a movement turn, during which they start moving (if not already doing so), continue moving, then land on a tile.  Thus, the ball continues onto the button, presses it, and doesn't get a chance to start moving again until next tic; the player, meanwhile, gets to start moving when their turn comes later in the same tic, so they're a tic ahead.  In CC2, the "continue" and "land" parts happen in an entirely separate pass at the start of the tic, so the ball lands on the button, and then _both_ the ball and player get the opportunity to start moving, which keeps them in sync.)
 
+## CCLP4 #50 (Secret Underground Society)
+
+The very beginning of this level has a contraption with two tanks; the intended solution is to take advantage of the ice to desync them, because blue tanks in Lynx ignore blue button presses while moving.  Unfortunately, CC2 removed this oversight, and desyncing them is impossible under either Lexy or Steam rules.
+
 ## CCLP4 #69 ([Ball in an Awkward Place](https://wiki.bitbusters.club/Ball_in_an_Awkward_Place))
 
 Near the start of the level, after acquiring two red keys, you end up with two balls bouncing vertically in a path that includes an open trap.  Similar to Fireworks Factory, the intended result is that one ball passes the trap, then the next one enters the trap and gets blocked by the first, resulting in both being stuck permanently.  Under CC2 rules, they are free to bounce indefinitely, and there's not enough free space to get past them.
+
+## CCLP4 #142 ([Stratagem](https://wiki.bitbusters.club/Stratagem))
+
+The player starts on top of a heart with a beetle circling it.  Under Lexy and Steam rules, standing on an item doesn't protect the player from being trampled, so the beetle kills you before you have a chance to do anything at all.
 
 ## Chip's Challenge 1 #70 ([Nightmare](https://wiki.bitbusters.club/Nightmare))
 
