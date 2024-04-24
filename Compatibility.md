@@ -1,4 +1,7 @@
-# Overview
+> [!TIP]
+> You hopefully shouldn't need to know any of this unless you're a huge nerd for this game (or would like to become one).  The defaults should be fine.
+
+# Compatibility modes
 
 **Chip's Challenge**¹ has had several releases, and while the _general_ gameplay remains the same, each version of the game has subtle different behavior (or bugs) that can make or break particular levels — especially custom ones.
 
@@ -10,7 +13,7 @@ The rules from [Chip's Challenge 2](https://store.steampowered.com/app/348300/Ch
 
 This ruleset has the best support by far.  Lexy's Labyrinth has three compatibility modes based on the Steam rules:
 
-**Lexy** is the default mode, reflected by having all compatibility flags turned off.  It's modeled after the Steam rules (which the developer considers to be canonical-ish), but with some bugs fixed and some small tweaks to fix aesthetic issues or confusing edge cases in the game's behavior.  This mode also detects and automatically fixes a few design patterns in CCL/DAT-format levels (designed for Lynx or MS) that would otherwise break under Steam rules.
+**Lexy** is the default mode, reflected by having all compatibility flags turned off.  It's modeled after the Steam rules (which the developer considers to be canonical-ish), but with some bugs fixed and some small tweaks to fix aesthetic issues or confusing edge cases in the game's behavior.  (You can see exactly what's changed by just skimming the compatibility flags that are turned on for the Steam modes.)  This mode also detects and automatically fixes a few design patterns in CCL/DAT-format levels (designed for Lynx or MS) that would otherwise break under Steam rules.
 
 If a level can be solved in the original Steam engine, it can _almost certainly_ be solved under Lexy rules.
 
@@ -44,55 +47,56 @@ You're also welcome to mix and match individual compatibility flags and see what
 
 # Status
 
-The only way to measure compatibility is against testcases.  Thankfully, the Steam releases of Chip's Challenge 1 and 2 come with "replays" (recordings of player input) embedded in all the levels, and the community has a [public archive](https://davidstolp.com/old/chips/tws/) of best known solutions to Chip's Challenge 1 for both Lynx and MS rules.  So a reasonable way to measure compatibility is by simply playing back these recordings under the appropriate mode and seeing if the level is solved by the end.  If the game doesn't behave the same way as it did when the recording was originally made, the player will generally end up in the wrong position, and either bumble around until the recording runs out or just run directly into something fatal.
+The Steam releases of Chip's Challenge 1 and 2 come with "replays" (recordings of player input) embedded in all the levels, and the community has a [public archive](https://davidstolp.com/old/chips/tws/) of best known solutions to Chip's Challenge 1 for both Lynx and MS rules.  So a reasonable way to measure compatibility is by simply playing back these recordings under the appropriate mode and seeing if the level is solved by the end.  If the game doesn't behave the same way as it did when the recording was originally made, the player will generally end up in the wrong position, and they'll either bumble around until the recording runs out or just run directly into something fatal.
 
 Current status, as of sometime in April 2024:
 
-**Steam (strict)** — Successfully plays back all 200 levels of Chip's Challenge 1, all 200 levels of Chip's Challenge 2, and 199/200 levels of [Chip's Challenge 2 Level Pack 1](https://wiki.bitbusters.club/Chip%27s_Challenge_2_Level_Pack_1).  The sole outlier is [Bringin' Down the House](https://wiki.bitbusters.club/Bringin%27_Down_the_House), a level based around using the hook on force floors.
+**Steam (strict)** — Successfully plays back all 149 levels of Chip's Challenge 1, all 200 levels of Chip's Challenge 2, and 199/200 levels of [Chip's Challenge 2 Level Pack 1](https://wiki.bitbusters.club/Chip%27s_Challenge_2_Level_Pack_1).  The sole outlier is [Bringin' Down the House](https://wiki.bitbusters.club/Bringin%27_Down_the_House), a level based around using the hook on force floors.
 
 There is also a very large and raucous pack called CC2LP1-Voting, a collection of all 1400 levels that were submitted for possible inclusion in CC2LP1.  Many of these even rely on obscure CC2 bugs.  LL still manages to successfully play back 1328/1400, or 94.9%.
+
+**Lexy** — Replay compatibility is explicitly a non-goal here, but it still successfully plays back 123/149 of Chip's Challenge 1, 177/200 of Chip's Challenge 2, and 156/200 of Chip's Challenge 2 Level Pack 1, for an 83.1% pass rate.  So it's not _too_ different.
 
 **Lynx** — Successfully plays back all but 36~40 of the solutions for Chip's Challenge 1, CCLP1, CCLXP2, CCLP3, and CCLP4, a total of ~706/745 levels, or around 95%.
 
 **MS** — Absolute garbage.  Barely plays back anything but the simplest levels.
 
 
-# Lexy mode
-
-The default Lexy ruleset is _very_ similar to the Steam ruleset, and can even successfully play back the vast majority of CC2 and CC2LP1 solutions.  The differences are very subtle and mostly affect obscure behavior that would be surprising or feel unfair to a casual player.  You can find a full list by just looking for the compat flags that are turned on in Steam mode, but the most obvious changes are:
-
-- The game updates 20 times per second, like Lynx did, rather than Steam's 60.  (Wire still updates at the Steam rate.)  This fixes some inherent visual glitches and prevents an obscure issue in Steam where a player can become trapped on a force floor loop.
-
-    Note that Lexy's Labyrinth always _animates_ at your monitor's refresh rate, regardless of compatibility mode; this is only about how frequently objects interact.
-
-- The hook's behavior has been simplified; it can't "catch" on moving objects and prevent you from moving.  The advanced (and awkward) "hook slapping" and "monster hooking" techniques are not possible.
-
-- Blue tanks on clone machines don't turn around when a blue button is pressed.
-
-- Pushing a block off of a recessed wall will turn the recessed wall into a normal wall, but in some circumstances, Steam rules cause you to follow the block _onto_ the wall (so-called "[spring mining](https://wiki.bitbusters.club/Spring_mining)").  Since this causes a softlock even in the level it's named after, it's not possible in Lexy mode.
-
-- Levels in CCL format are adjusted slightly on load to make some common constructions work with CC2 rules.
-
-
-# Individual compatibility flags
+# Compatibility flags
 
 ## Level loading
 
-### Recessed walls under actors in CCL levels are left alone
+### Recessed walls under actors are not auto-converted in CCL levels
 `no_auto_convert_ccl_popwalls` — Steam (strict only), Lynx, MS
 
-In Lynx, recessed walls changed into normal walls when they were stepped _onto_, but the Steam release changed this to when they're stepped _off of_.  (Likely to match the behavior of turtles, which would look strange if they vanished when stepped on.)  This rarely affects gameplay, except when a level begins with an actor already placed on a recessed wall.  Under Lynx rules, the actor could leave without affecting the recessed wall, so it could be stepped on again; Steam rules would leave behind a wall, which could make the level unbeatable.
+In Lynx, recessed walls changed into normal walls when they were stepped _onto_, but the Steam release changed this to when they're stepped _off of_.  (Likely to match the behavior of turtles; if they vanished when stepped on, you'd be left standing on open water, which would look weird.)
 
-By default, when this construct appears in a CCL level, it's fixed by replacing the recessed wall with a custom "doubly recessed wall" tile, which reverts to a standard recessed wall when stepped off of.  This flag disables that fix.
+This rarely affects gameplay, except when a level begins with an actor already placed on a recessed wall.  Under Lynx rules, the actor can leave without affecting the recessed wall, so it could be stepped on again; Steam rules immediately leave behind a wall, which often makes such a level unsolvable.
 
-### Blue walls under blocks in CCL levels are left alone
-`no_auto_convert_ccl_blue_walls` — Steam (strict only), Lynx
+By default, when this construct appears in a CCL level, it's fixed by replacing the recessed wall with a custom "doubly recessed wall" tile, which reverts to a standard recessed wall when stepped off of, thus recreating the original behavior with Steam-like mechanics.  This flag disables that fix.
 
-In Lynx, it was possible to push a block off of a fake blue wall.  Arguably, this was a bug, since it wasn't possible to push a block off a regular wall, and Steam fixed it.  Unfortunately, some old levels rely on this behavior.
+### Blue walls under blocks are not auto-converted in CCL levels
+`no_auto_convert_ccl_blue_walls` — Steam (strict only), Lynx, MS
 
-By default, when this construct appears in a CCL level, it's fixed by replacing the blue wall with a recessed wall.  This flag disables that fix.
+In Lynx, it was possible to push a block off of a blue wall (the kind that turns into a normal wall when you bump into it).  Arguably, this was a bug, since it wasn't possible to push a block off a _regular_ wall, and Steam fixed it.  Unfortunately, a number of old levels rely on this behavior.
 
-## Basic game functionality
+By default, when this construct appears in a CCL level, it's fixed by replacing the blue wall with a recessed wall, which recreates the intended behavior under Steam-like rules.  This flag disables that fix.
+
+## Actor behavior
+
+### Actors update at 60 FPS
+`emulate_60fps` — Steam (both)
+
+Update at 60 frames per second like Steam, rather than the 20 tics per second of Lynx.
+
+The difference is subtle.  Speeds within the game itself were also tripled, so for example, a normal move gets a cooldown of 12 frames instead of 4 tics, and finishes in the same amount of time.  Actors also only get a chance to move every third frame, so it _seems_ like everything happens at the same speed.  (I suspect that the Steam release made this change for rendering reasons, since it's easiest to have the game and the rendering run at the same speed.)
+
+Unfortunately, this scheme has some cracks.  For example, if the player starts the level on a force floor loop, she'll start moving on frame 1.  The problem is that she's only allowed to try a move on frames 3, 6, 9, etc.  She'll take 6 frames to move and be aligned with a tile again on frame 7, but then the next force floor will move her again, and by the time the game allows her to give input on frame 9, she'll already be in motion and ineligible to start moving in a different direction.  This will continue indefinitely.
+
+Since this causes obscure bugs and doesn't really gain anything, the default is Lynx speed, which is what Steam is trying to emulate anyway.
+
+Note that the display will update at your monitor's refresh rate (possibly _faster_ than Steam!) regardless of this flag.
+
 
 ### Actors may cooldown twice in one tic
 `allow_double_cooldowns` — Steam, Lynx
@@ -149,19 +153,6 @@ This is the other half of the previous flag.  In CC2, monsters can't wait until 
 This is a little weird, of course, and it's not the case in Lynx.  But for the sake of CC2 gameplay, it's also the default in Lexy's Labyrinth.
 
 This flag has no effect unless `no_early_push` ("Pushing blocks happens at move time") is also enabled.
-
-### Game runs at 60 FPS
-`emulate_60fps` — Steam
-
-Run at 60 frames per second like Steam, rather than the 20 tics per second of Lynx.
-
-The difference is subtle.  I suspect that Steam tripled the game update rate because the rendering is tied to the game update loop.  (Wire also updates 60 times per second, and it propagates one tile per tic, so it might be noticeably slower at Lynx speed.)  Speeds within the game itself were also tripled, so for example, a normal move gets a cooldown of 12 frames instead of 4 tics, and finishes in the same amount of time.  Actors also only get a chance to move every third frame, so it _seems_ like everything happens at the same speed.
-
-Unfortunately, this scheme has some cracks.  For example, if the player starts the level on a force floor loop, she'll start moving on the _first_ frame of the game.  Normally, she could step sideways off of a force floor, but she can only do this just after landing on a force floor tile.  But since she started moving on the _first_ frame and her input is only checked every _third_ frame, and since force floors take six frames to move her, she'll never actually be aligned to a tile on the same frame as she's allowed to try to move, and she'll be trapped indefinitely.
-
-Since this causes obscure bugs and the Lexy's Labyrinth renderer is decoupled from the update speed, it defaults to Lynx speed, which is what Steam is trying to emulate anyway.
-
-Note that the display will update at your monitor's refresh rate (possibly _faster_ than Steam!) regardless of this flag.
 
 ### Game reuses slots in the actor list
 `reuse_actor_slots` — Lynx
