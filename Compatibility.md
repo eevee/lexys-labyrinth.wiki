@@ -64,6 +64,8 @@ There is also a very large and raucous pack called CC2LP1-Voting, a collection o
 
 # Compatibility flags
 
+For the sake of brevity, flags are listed as "Steam" if they apply in _both_ "Steam" and "Steam (strict)" modes.
+
 ## Level loading
 
 ### Recessed walls under actors are not auto-converted in CCL levels
@@ -85,7 +87,7 @@ By default, when this construct appears in a CCL level, it's fixed by replacing 
 ## Actor behavior
 
 ### Actors update at 60 FPS
-`emulate_60fps` — Steam (both)
+`emulate_60fps` — Steam
 
 Update at 60 frames per second like Steam, rather than the 20 tics per second of Lynx.
 
@@ -97,196 +99,141 @@ Since this causes obscure bugs and doesn't really gain anything, the default is 
 
 Note that the display will update at your monitor's refresh rate (possibly _faster_ than Steam!) regardless of this flag.
 
-
-### Actors may cooldown twice in one tic
-`allow_double_cooldowns` — Steam, Lynx
-
-When an actor starts to move, it's given a "cooldown", a number of tics before it'll be able to move again.  Most commonly this is 4, meaning it takes ⅕ of a second to take a single step.  Every actor's cooldown is decreased by 1 at the end of each tic, and when it reaches 0, the actor may try to move again.
-
-Under some circumstances (usually when the actor is moved by some external force), Lynx and Steam will decrease an actor's cooldown in the middle of a tic.  That causes the actor to cool down _twice_ in the same tick, because it also cools down at the end of the tic along with every other actor.  The effect is that an object will jump ahead of where it should be, and arrive in its new tile one tic earlier.  This is why pushing blocks in CC2 looks off; the block skips ahead by a step, so it's slightly ahead of the player, and then it waits for a moment for the player to catch up to it before pushing it again.
-
-This is also why actors move into traps at double speed in Lynx: the trap performs an extra cooldown.
-
-This all seems to be an oversight, so by default Lexy's Labyrinth will never let an actor cool down more than once per tic.  This flag restores the original behavior.
-
 ### Actors teleport immediately after moving
 `no_separate_idle_phase` — Steam
 
-The original Lynx game updates actors in two passes.  First, every actor moves and cools down.  Then, every actor "idles" — it's affected by whatever terrain it's standing on (as long as it's finished moving).  That looks like this:
+The original Lynx game (or, at least, Tile World) updates in two passes.  First, every actor moves.  Then, separately, every actor teleports, if it's standing on a teleporter.
 
-move A / move B / move C / idle A / idle B / idle C
+In the Steam release, these were collapsed into a single pass: every actor moves _and_ teleports before the next actor is processed.
 
-In the Steam release, these were collapsed into a single pass: every actor moves, cools down, and idles before the next actor is processed.  That looks like this:
+Surprisingly, this creates a problem with the very common situation of pushing blocks through teleporters.  When the player pushes a block into a teleporter, the block automatically moves out of the "out" teleporter in the same direction.  A few tics later, the player and the block will both (usually) finish their next move at the same time — the player reaching the "in" teleporter, the block reaching the next cell beyond the "out" teleporter.
 
-move A / idle A / move B / idle B / move C / idle C
+But under the Steam model, if the player moves first, she will finish her move, fully arrive in the teleporter, attempt to teleport, and be _unable to_ — because the block will still be considered to be in motion, and the player can't immediately push a moving block, so the "out" teleporter is considered blocked!  She'll go somewhere else, or maybe not teleport at all.
 
-Surprisingly, this creates a problem with pushing blocks through teleporters.  On the tic the player steps on the teleporter, we have the following situation:
+This situation is impossible under Lynx rules, where both the player and block finish moving before the player attempts to teleport.  That seems better, so it's the default behavior.
 
-- The player is moving onto the teleporter, and has a cooldown of 1.
-- The block is moving _out_ of some destination teleporter, onto some cell C, and has a cooldown of 1.
+In practice in the actual Steam release, this situation is avoided by the following flag — a pushed block is always a tic ahead of the player, so it'll finish moving in time for the player to teleport.
 
-If the block moves first, then it will cool down and fully "arrive" in C.  Then the player will "arrive" in the teleporter and be allowed to teleport to the destination, since she's allowed to push the block.
+### Actors may move forwards twice in one tic
+`allow_double_cooldowns` — Steam, Lynx
 
-But if the _player_ moves first, then the player will "arrive" in the teleporter first, and _not be able_ to teleport to the same destination!  This is because the player can only teleport if she's able to continue out of the teleporter, and the game sees that there's a block which _is still moving_ in the way.  The player can't immediately push a moving block, so that destination is considered blocked, and she'll go somewhere else instead (or not teleport at all!)
+When an actor starts to move, it's given a "cooldown", a number of tics before it'll be able to move again.  Most commonly this is 4, meaning it takes ⅕ of a second to take a single step.  Every actor's cooldown is decreased by 1 at the end of each tic, and when it reaches 0, the actor may try to move again.  This is also used to animate actor movement — when something has a speed of 4 and a cooldown of 2, you know it's halfway between two cells.
 
-Comically, this situation is "fixed" in the Steam release by the _previous_ change; a pushed block is always a tic ahead of the player, so it'll finish moving in time for the player to teleport.
+Under some circumstances (usually when the actor is moved by some external force), Lynx and Steam will decrease an actor's cooldown in the middle of a tic.  Its cooldown will then decrease _again_ at the _end_ of the tic, along with every other actor.  The effect is that an object will jump ahead of where it should be, and arrive in its new tile one tic earlier.  This is why pushing blocks in CC2 looks off; the block skips ahead by a step when it's first pushed, so it's slightly ahead of the player, and then it waits for a moment for the player to catch up to it before pushing it again, leading to slightly jerky motion every time it lands exactly in a cell.
 
-Obviously being unable to push blocks through teleporters is extremely bad, and behavior that depends on actor order is not ideal either, so Lexy's Labyrinth defaults to the Lynx update structure.  This flag restores the Steam behavior.  I can only assume it was changed experimentally to "simplify" the update loop, and then kept when it didn't seem to break anything, because the primary fallout was covered up by a different bug.
+This all seems to be an oversight, so by default Lexy's Labyrinth will never let an actor cool down more than once per tic.  This flag restores the original behavior.
 
-### Players always move last
-`player_moves_last` — Lynx, MS
+### Players always update last
+`player_moves_last` — Lynx
 
-Surprisingly, both editions of Chip's Challenge 1 agree on one thing: the player should always update last.  Lexy's Labyrinth defaults to the CC2 behavior, where players are placed within the update order the same way as every other actor.
+Lynx always had the player move last.  Lexy's Labyrinth defaults to the CC2 behavior, where players are placed within the update order the same way as every other actor.  The difference is extremely minor and mostly affects replay compatibility.
+
+### New actors reuse slots in the actor list
+`reuse_actor_slots` — Lynx
+
+In Lynx, if an actor is destroyed and then a new actor is spawned, the new actor will take the place of the destroyed one in the update order.  In Lexy's Labyrinth and all other versions, new actors are always added to the end of that list.
+
+Again, this is very minor and mostly affects replays.
 
 ### Players can't be trampled when standing on items
 `player_protected_by_items` — Lynx
 
 Most monsters (including all CC1 monsters) are blocked by items, so logically, a player can't be killed by monsters if she's standing on an item.  In Lynx you always pick up an item you step onto, so this only matters in mid-step, or if you start a level already standing on something.
 
-Unfortunately, this would create some degenerate behavior in CC2; you could simply drop an item and become immortal.  Since this comes up very rarely in Lynx anyway, Lexy's Labyrinth defaults to the CC2 behavior, where monsters will kill you before even noticing you're standing on a pair of boots.  Use this flag if you'd like to be able to inscribe Elbereth.
+Unfortunately, this would create some degenerate behavior in CC2: you could simply drop an item to become immortal.  Since this comes up very rarely in Lynx anyway, Lexy's Labyrinth defaults to the CC2 behavior, where monsters will kill you before even noticing you're standing on a pair of boots.  Use this flag if you'd like to be able to inscribe Elbereth.
+
+### Animations play at their slower Lynx duration
+`force_lynx_animation_lengths` — Lynx
+
+Here, "animation" refers to things like water splashes or explosions, which play out an animation and then automatically disappear.  These were significantly slower in Lynx, forcing the player to wait briefly every time they pushed a block into water before they could step on it.
 
 ### Players can't be trampled at decision time
-`player_safe_at_decision_time` — Lynx
+`player_safe_at_decision_time` — Lynx, MS
 
-This is the other half of the previous flag.  In CC2, monsters can't wait until they actually move to kill the player, or the player could be protected by an item.  So instead, if a monster even _checks_ whether it can move into a cell and it sees the player (before an item), the player dies instantly.
+This is the other half of the earlier "trampling" flag.  In CC2, monsters can't wait until they actually move to kill the player, or the player could be protected by an item.  So instead, if a monster even _checks_ whether it can move into a cell and it sees the player (before an item), the player dies instantly.
 
-This is a little weird, of course, and it's not the case in Lynx.  But for the sake of CC2 gameplay, it's also the default in Lexy's Labyrinth.
+This is a little weird, of course, and it's not the case in earlier versions of the game.  But for the sake of CC2 gameplay, it's also the default in Lexy's Labyrinth.
 
 This flag has no effect unless `no_early_push` ("Pushing blocks happens at move time") is also enabled.
 
-### Game reuses slots in the actor list
-`reuse_actor_slots` — Lynx
+### Bonking while sliding doesn't apply instantly
+`bonking_isnt_instant` — Lynx, MS
 
-In Lynx, if an actor is destroyed and then a new actor is spawned, the new actor will take the place of the destroyed one.  In Lexy's Labyrinth and all other versions, new actors are always added to the end of the list.
+Under CC2 rules, an actor that slides on ice headfirst into a wall will turn around _immediately_ and start moving backwards.  Under CC1 rules, the actor doesn't start sliding back until the next tic.
 
-The difference is very minor and unlikely to affect normal play, but the change in actor order does affect demo playback.
+### Movement is instant
+`actors_move_instantly` — MS
 
-### Animations use Lynx duration
-`force_lynx_animation_lengths` — Lynx
-
-Here, "animation" refers to things like water splashes or explosions, which play out an animation and then automatically disappear.  For some reason, Lynx adjusts the lengths of those animations so that they always end on an odd-numbered tic.  It's not clear why.
+The most obvious difference between MS and every other iteration of the game is that movement is supposed to be animated, but in MS, everything just snaps immediately to a new position and then dawdles for a moment before doing it again.  This flag will recreate that experience, rendering and all.
 
 
-## Tile behavior
+## Monsters
 
-### Tiles react when approached
-`tiles_react_instantly` — MS
+### Blue tanks obey blue buttons even on clone machines
+`tanks_always_obey_button` — Steam (strict only)
 
-Tiles generally take effect when an actor _finishes_ moving into them, at which point they become, visually, on the tile.
+In Steam, blue tanks respond to blue buttons even if they're on clone machines.  Monsters on clone machines are generally not supposed to move, and this tends to make the clone machines not work so good any more, which smells very much like a bug.
 
-Because the Microsoft port didn't animate movement (all moves were immediate and then followed by a brief delay), tiles likewise took effect immediately.
+### Blue tanks ignore blue buttons while moving
+`sliding_ignore_button_while_moving` — Lynx
 
-This may cause unexpected visual behavior unless animation is disabled (which is not yet implemented).
+In Lynx, pressing a blue button while a blue tank is in mid-motion will cause it to completely ignore the press and continue on in that direction.  In Steam, the tank will turn around at its next opportunity.  Blue tanks are frequently intended to stay synchronized, so this is often very bad; it just doesn't come up much in the original levels, where blue tanks generally didn't cover much distance.
 
-### Random force floors are actually random
-`rff_actually_random` — MS
+### Blobs use the Lynx RNG
+`blobs_use_tw_prng` — Lynx
 
-In Lynx and Steam, the behavior of random force floors is not actually very random — random force floors use the same sequence of four directions in a loop.  A level in Chip's Challenge 2 even specifically relies on this and requires the player to learn and exploit the order.
+The random number generator changed between Lynx and Steam, which breaks demo playback.  This has no real gameplay effect, but there's no "Lynx (strict)" category, so.
 
-The Microsoft port takes "random" to heart and consults an RNG.
+### Teeth pursue the cell the player is moving into
+`teeth_target_internal_position` — Lynx
 
-The MS behavior seems more expected, but since it makes a canonical level effectively unplayable, Lexy's Labyrinth defaults to the predictable sequence.
+In CC2, both varieties of teeth respond to where a player _appears_ to be — that is, if a player has only just started to move, a teeth will move towards/away from the cell she's departing.
 
-### Players can't override backwards on a force floor
-`no_backwards_override` — Lynx
+The original Lynx behavior was to use the player's internal notion of position, which is always the cell being moved into, even if the move has only just begun.
 
-The player is allowed to step off of a force floor in any (other) direction, but in Lynx, this ability was specifically restricted to stepping off _sideways_.  It's not clear why, and Lexy's Labyrinth defaults to the CC2 behavior.
+This mostly affects demo playback, but the default behavior feels slightly more sensible.
 
-### Force floors don't trigger on the first tic
-`force_floors_inert_on_first_tic` — Lynx, MS
+### Monsters cannot step on random force floors
+`rff_blocks_monsters` — MS
 
-The CC1 implementations agree: on the first tic of the game, force floors don't do anything, even to actors that start out on force floors.
+For reasons no one can fathom, the Microsoft port forbids monsters from stepping onto random force floors.  All other force floors are fine.
 
-### Traps eject faster, and even when already open
-`traps_like_lynx` — Lynx
+### Monsters can walk into fire, except for bugs and walkers
+`fire_allows_most_monsters` — MS
 
-You might expect open traps to behave like plain floor, and in most versions of the game, they do.
-
-But Lynx's implementation is a little buggy.  See, when something is stuck in a trap and then the trap is opened, it gets pushed out, similar to how actors in teleporters get pushed out automatically.  But in Lynx, traps push whatever's in them even if they're open the whole time.  The effect of this is that actors walk _into_ open traps at double speed (because an actor moving into a cell is considered to be in that cell, and the open trap does an extra cooldown every tic), and actors aren't allowed to turn on an open trap (because the open trap functions like a forced slide, which can't be overridden).
-
-These are obviously bugs, so they are not enabled by default.
-
-### Fake blue walls vanish on arrival
-`blue_floors_vanish_on_arrive` — Lynx
-
-In Lynx, a fake blue wall doesn't disappear until the player finishes stepping on it.  This is visually weird, since the player appears to be moving into something that looks very much like a wall, so it's not the case in any other version, or in Lexy's Labyrinth.
-
-Note that this flag _does_ have some minor gameplay impact, since it causes blue walls to last longer and thus block monsters for longer.
-
-### Green teleporters sometimes fail
-`green_teleports_can_fail` — Steam (strict only)
-
-CC2 has green teleporters, which pick a random other green teleporter in the level to exit from.  The _idea_ is to do this:
-
-1. Get a list of all the green teleporters
-2. Roll a random teleporter from that list
-3. Roll a random exit direction
-4. Try that exit on that teleporter, then other exits from the same teleporter
-5. If that didn't work, continue trying other teleporters until you find an open exit
-
-Unfortunately, there are two serious bugs in how this works in CC2.
-
-- If a green teleporter has no usable exit, CC2 will move on to the next one (in reverse reading order, i.e., blue teleporter order) and try that instead.  Unfortunately it will give up completely as soon as it reaches the entry teleporter.  That means if the list of green teleporters is A B C D E F, an actor enters teleporter E, and the one chosen at random is C, the game will only check C and D and then reach E and give up!  It won't look at the others at all.  On average, it won't check half the teleporters in the level.
-
-    (This only matters if green teleporters tend to become blocked on all sides, but that's not an unreasonable way to use them in a level — green teleporters surrounded by a couple recessed floors can force the player to visit several areas in random order, each only once.)
-
-- CC2 seems to count up all green teleporters except the one you entered, then roll a random index up to that number.  But then when it goes to count up to the teleporter with that index, it _skips over_ teleporters that currently have an actor in them.  In most cases this will cause teleporters closer to the top of the level to be more likely than ones near the bottom.
-
-Since the teleporter selection is random anyway, this misbehavior is only useful for replay compatibility, so it's limited to strict mode.
-
-
-## Items
-
-### Mines under non-player actors don't explode at level start
-`no_immediate_detonate_bombs` — Lynx, MS
-
-In Steam, when an actor starts the level already on top of a mine/bomb, both immediately explode.  This flag reverts to the original Lynx behavior, where the actor is left unharmed and the mine only explodes when something steps _onto_ it.
-
-### Mines under players explode at level start
-`detonate_bombs_under_players` — Steam
-
-Obey the Steam behavior for mines even for players, by blowing them up and failing the level as soon as it starts.
-
-Lexy's Labyrinth doesn't do this by default because it has no level design utility whatsoever, and some CC1 levels (that are otherwise playable under the default rules) do start the player on top of a mine.
-
-### Bowling balls on cloners are destroyed when fired at point blank
-`cloned_bowling_balls_can_be_lost` — Steam (strict only)
-
-Contrary to appearances, the way a clone machine works is to attempt to eject the "template" that's already _on_ the clone machine.  If that's successful, a duplicate is made, and that becomes the new "template".  If the object can't move, nothing happens, no harm done.
-
-CC2 introduces an oversight: if something (e.g. a block) is in front of a bowling ball cloner, then attempting to clone the ball will cause it to destroy the block, _and itself_!  Worse, the ball will report that it failed to move, so no duplicate will be made — meanwhile, the original ball turns into an explosion, animates, and disappears.  The result is an empty clone machine!
-
-This obviously violates a number of player expectations, and probably designer expectations too, so it is banished to strict mode.
-
-
-### Monsters ignore keys
-`monsters_ignore_keys` — MS
-
-In Lynx, blue keys could be "eaten" by monsters, red keys could be passed over by monsters, and green and yellow keys blocked monsters.  This behavior was retained (and made even more convoluted) in CC2.
-
-The bobbins down at Microsoft didn't get this memo, probably because it virtually never comes up in the game, and so monsters can walk over every color of key with no effect.
-
-Lexy's Labyrinth defaults to the CC2 behavior, since it comes up a bit more in CC2 levels.
+Monsters are supposed to avoid fire, but for some reason the Microsoft folks decided to let them walk right into it and die instantly.  But not bugs and walkers, for some reason.
 
 
 ## Blocks
+
+### Pulling blocks with the hook happens earlier, and may prevent moving
+`use_legacy_hooking` — Steam
+
+Steam prevents you from moving if you have the hook and you try to move away from a block that you can't pull (most commonly, because it's already in motion).  Steam also prevents you from moving if you try to move away from a _monster_ that's in motion.
+
+This is incredibly unintuitive (in practice you just seem to freeze for no reason), and it makes the hook even more unpleasant to use than it already is, so I came up with a completely different implementation for Lexy mode.
+
+### Pushing sliding blocks queues a move, rather than moving them right away
+`no_directly_pushing_sliding_blocks` — Steam
+
+The impact here is about blocks on force floors facing a wall.  Under Steam rules, pushing such a block will simply tell it to move in the pushed direction _the next time it's able to_ — but a block can't override a force floor, so that will never happen.  Things being stuck forever doesn't seem great, so the default behavior lets you move such a block out of the way, as long as it's not in mid-move already.
+
+### Pushing a block off a recessed wall may cause you to move into the resulting wall
+`emulate_spring_mining` — Steam (strict only)
+
+Steam has a bug termed "[spring mining](https://wiki.bitbusters.club/Spring_mining)" where the player can push a block off of a recessed wall and follow along behind it, even though the block's movement causes the recessed wall to pop up, resulting in the player walking directly _onto_ a solid wall.
+
+This is obviously not intended, and it even causes softlocks in the level it's named for, so it's fixed even in normal Steam mode.
 
 ### Pushing blocks happens at move time (block slapping is disabled)
 `no_early_push` — Lynx, MS
 
 "Block slapping" is the ability to push a block sideways as you walk past it, without ever moving into its space, by holding two directions at once.  It doesn't exist in the MS release, but it's frequently useful.
 
-### Pulling blocks with the hook happens at decision time
-`use_legacy_hooking` — Steam (strict only)
-
-Steam prevents you from moving if you have the hook and you try to move away from a block that you can't pull (most commonly, because it's already in motion).  Steam also prevents you from moving if you try to move away from a _monster_ that's in motion.
-
-This is horrendously unintuitive and makes the hook even worse than it already is, so it's banished to strict mode.  I'm not aware of any levels that make use of this behavior, or any good way you _could_ make use of this behavior, although I have seen a replay that relies on it.
-
-### Ice blocks emulate pgchip rules
+### Ice blocks use pgchip rules
 `use_pgchip_ice_blocks` — MS
 
-"pgchip" is a binary patch to MSCC that [adds ice blocks to the game](https://wiki.bitbusters.club/Ice_block#Use_in_CC1).  However, they lack many of the extra abilities that CC2's ice blocks have, though they do have the unique ability to be pushed by teeth and blue tanks.
+"pgchip" is a binary patch to MSCC that [adds ice blocks to the game](https://wiki.bitbusters.club/Ice_block#Use_in_CC1).  This version of ice blocks lacks many of the extra abilities that CC2's ice blocks have, though they do have the unique ability to be pushed by teeth and blue tanks.
 
 This flag attempts to emulate the pgchip behavior, and should only be used for levels intended to be played in pgchip.
 
@@ -295,54 +242,97 @@ This flag attempts to emulate the pgchip behavior, and should only be used for l
 
 This one is fairly self-explanatory.
 
-### Spring mining is possible
-`emulate_spring_mining` — Steam (strict only)
+### Block splashes don't block the player
+`block_splashes_dont_block` — MS
 
-Steam has a bug wherein the player can push a block off of a recessed wall and follow along behind it, even though the block's movement causes the recessed wall to pop up, resulting in the player walking directly onto a solid wall.
-
-This is obviously not intended, and it even causes softlocks in the level it's named for, so onto the strict pile it goes.
+Technically, in MS, a block pushed into water doesn't splash at _all_; it just becomes dirt immediately.  This flag is a compromise that's functionally identical: there's still a splash, but you can walk into it like it's not there.
 
 
-## Monsters
+## Terrain
 
-### Blue tanks on cloners obey blue buttons
-`tanks_always_obey_button` — Steam (strict only)
+### Green teleporters sometimes fail
+`green_teleports_can_fail` — Steam (strict only)
 
-In Steam, blue tanks respond to blue buttons even if they're on clone machines.  This tends to make the clone machines not work so good any more and smells very much like a bug.
+CC2 has green teleporters, which pick a random other green teleporter in the level to exit from in a random direction.  There are two bugs in the Steam implementation:
 
-### Blue tanks ignore blue buttons while moving
-`sliding_ignore_button_while_moving` — Lynx
+- If a green teleporter has no usable exit, CC2 will move on to the next one (in reverse reading order, i.e., blue teleporter order) and try that instead.  But it will give up completely as soon as it reaches the _entry_ teleporter.  That means if the list of green teleporters is A B C D E F, an actor enters teleporter E, and the one chosen at random is C, then the game will check C, check D, and then reach E and give up!  It won't try the others at all.  On average, it won't check half the teleporters in the level.
 
-In Lynx, pressing a blue button while a blue tank is in mid-motion will cause it to completely ignore the press and continue on in that direction.  Blue tanks are frequently intended to stay synchronized, so this is often very bad; it just doesn't come up much in the original levels, where blue tanks generally didn't cover much distance.
+    (This only matters if green teleporters tend to become blocked on all sides, but that's not an unreasonable way to use them in a level — green teleporters surrounded by a couple recessed floors can force the player to visit several areas in random order, each only once.)
 
-### Blobs use the Tile World RNG
-`blobs_use_tw_prng` — Lynx
+- CC2 seems to count up all green teleporters except the one you entered, then roll a random number in order to select one of them.  But then when it goes to pick the teleporter with that number, it _skips over_ any teleporters that currently have an actor in them.  This can cause teleporters closer to the top of the level to be more likely than ones near the bottom.
 
-The random number generator changed between Lynx and Steam, which breaks demo playback.  This has no real gameplay effect, but there's no "Lynx (strict)" category, so.
+The default behavior is to fix both bugs.  Since the teleporter selection is random anyway, this misbehavior is only useful for replay compatibility, and the flag is only on in strict mode.
 
-### Teeth target the player's internal position
-`teeth_target_internal_position` — Lynx
+### Players can't override backwards on a force floor
+`no_backwards_override` — Lynx
 
-In CC2, both varieties of teeth respond to where a player _appears_ to be — that is, if a player has only just started to move, a teeth will move towards/away from the cell she's departing.
+The player is allowed to step off of a force floor in any (other) direction, but in Lynx, this ability was specifically restricted to stepping off _sideways_.  It's not clear why (perhaps just an abundance of caution), and Lexy's Labyrinth defaults to the CC2 behavior.
 
-The original Lynx behavior was to use the player's internal position, which is always the cell being moved into, even if the move has only just begun.
+### Traps eject faster, and eject when already open
+`traps_like_lynx` — Lynx
 
-This mostly affects demo playback, but the default behavior feels slightly better.
+You might expect open traps to behave like plain floor, and in most versions of the game, they do.
 
-### Random force floors block monsters
-`rff_blocks_monsters` — MS
+But Lynx's implementation is a little buggy.  See, when something is stuck in a trap and then the trap is opened, it gets pushed out, similar to how actors in teleporters get pushed out automatically.  But in Lynx, traps _constantly_ push whatever's in them, the whole time that they're open.  The effect of this is that actors walk _into_ open traps at double speed (because an actor moving into a cell is considered to be in that cell, and the open trap does an extra cooldown every tic), and actors aren't allowed to turn on an open trap (because the open trap functions like ice).
 
-For reasons no one can fathom, the Microsoft port forbids monsters from stepping onto random force floors.  All other force floors are fine.
+These are obviously bugs, so they are not enabled by default.
 
-### Bonking while sliding doesn't apply instantly
-`bonking_isnt_instant` — Lynx, MS
+### Fake blue walls vanish when stepped on
+`blue_floors_vanish_on_arrive` — Lynx
 
-Under CC2 rules, an actor that slides on ice headfirst into a wall will turn around _immediately_ and start moving backwards.  Under CC1 rules, the actor doesn't start sliding back until the next tic.
+In Lynx, a fake blue wall doesn't disappear until the player finishes stepping on it.  This is visually weird, since the player appears to be moving into something that looks very much like a wall, so it's not the case in any other version, or in Lexy's Labyrinth.
 
-### Fire doesn't block monsters, except bugs and walkers
-`fire_allows_most_monsters` — MS
+Note that this flag _does_ have some minor gameplay impact, since it causes blue walls to last longer and thus block monsters for longer.
 
-Monsters are supposed to avoid fire, but for some reason the Microsoft folks decided to let them walk right into it and die instantly.  Except bugs and walkers, for some reason.
+### Recessed walls activate when stepped on
+`popwalls_pop_on_arrive` — Lynx, MS
+
+The counterpart to "Recessed walls under actors are not auto-converted in CCL levels".  If you turn that on, you might want to turn this on.
+
+### Random force floors are actually random
+`rff_actually_random` — MS
+
+In Lynx and Steam, the behavior of random force floors is not actually very random — random force floors use the same sequence of four directions in a loop.  [A level in Chip's Challenge 2](https://wiki.bitbusters.club/Desert_Oasis) even specifically relies on this and requires the player to learn and exploit the order.
+
+The Microsoft port takes "random" to heart and consults an RNG.
+
+The MS behavior seems more expected, but since it makes a canonical level effectively unplayable, Lexy's Labyrinth defaults to the predictable sequence.
+
+
+## Items
+
+### Bowling balls on cloners are destroyed when fired at point blank
+`cloned_bowling_balls_can_be_lost` — Steam (strict only)
+
+The way a clone machine works is to attempt to eject the "template" that's already _on_ the clone machine.  If that's successful, a duplicate is made, and that becomes the new "template".  If the object can't move, nothing happens, no harm done.
+
+CC2 introduces an oversight: if something (e.g. a block) is in front of a bowling ball cloner, then attempting to eject the ball will cause it to destroy the obstruction, _and itself_!  Worse, the ball will report that it failed to move (since it was blocked), so no duplicate will be made — meanwhile, the original ball turns into an explosion, animates, and disappears.  The result is an empty clone machine!
+
+This obviously violates a number of player expectations, and probably designer expectations too, so it is banished to strict mode.
+
+### Mines under players detonate when the level starts
+`detonate_bombs_under_players` — Steam (strict only)
+
+In Steam, when an actor starts the level already on top of a mine/bomb, both immediately explode.  If that actor is a player, you lose instantly, before being able to move.
+
+The latter behavior has no level design utility whatsoever, and some CC1 levels (that are otherwise playable under the default rules) do start the player on top of a mine, so it's off by default.
+
+### Mines detonate only when stepped on
+`bombs_detonate_on_arrive` — Lynx, MS
+
+Counterpart to the previous flag: in both iterations of Chip's Challenge 1, mines only explode when stepped _onto_.
+
+This can't be the default behavior because it breaks [a level in CC2LP1](https://wiki.bitbusters.club/The_34_Primroses).
+
+### Monsters completely ignore keys
+`monsters_ignore_keys` — MS
+
+In Lynx, blue keys could be "eaten" by monsters, red keys could be passed over by monsters, and green and yellow keys blocked monsters.  This behavior was retained (and made even more convoluted) in CC2.
+
+The bobbins down at Microsoft didn't get this memo, probably because it virtually never comes up in the game, and so monsters can walk over every color of key with no effect.
+
+Lexy's Labyrinth defaults to the CC2 behavior, since it comes up a bit more in CC2 levels.
+
 
 ----
 
