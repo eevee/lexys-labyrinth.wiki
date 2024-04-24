@@ -1,50 +1,77 @@
 # Overview
 
-**As you read the following, please bear in mind that compatibility settings are still a work in progress.**
+**Chip's Challenge**¹ has had several releases, and while the _general_ gameplay remains the same, each version of the game has subtle different behavior (or bugs) that can make or break particular levels — especially custom ones.
 
-**Chip's Challenge**¹ exists in several different forms, and while the _general_ gameplay is the same throughout, it's possible for the subtle differences to make or break levels (especially custom ones).  The three primary "rulesets" are:
+The behavior of each release is called a "ruleset", and is generally referred to by the name of the platform it was released on.  Lexy's Labyrinth supports three rulesets to varying degrees.
 
-- **Lynx**: Rules used by the original game, Chip's Challenge for the Atari Lynx.
-- **MS**: Rules used by the game most people actually know, Chip's Challenge for Windows, a port made independently by Microsoft.
-- **Steam**/**CC2**: Rules used by Chip's Challenge 2 for Windows, a sequel made by the original developer and eventually released on Steam.  Note that there's also a release of Chip's Challenge 1 on Steam, which uses the CC2 engine but contains all the original levels.
+## Steam
 
-Steam and Lynx play very similarly, but a couple changes were made to accommodate new CC2 elements, and those can impact levels designed for Lynx.  MS plays superficially the same way, but major parts of its design are fundamentally different.  Many early community levels were designed for MS rules, as the original Lynx game wasn't readily accessible; later the community would create Tile World, a CC1 emulator supporting both the Lynx and MS rules, after which the community generally considered Lynx to be the preferred ruleset.
+The rules from [Chip's Challenge 2](https://store.steampowered.com/app/348300/Chips_Challenge_2/), thusfar only available on Steam.  The ruleset is sometimes also called **CC2**, but that's a little misleading since there's also a [Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/) release on Steam that uses the same engine, so the rules are perfectly suitable for both games.
 
-Lexy's Labyrinth seeks to emulate the Steam release (which the developer considers to be canonical), _but_ it also wants to be able to play the vast collection of existing community levels that were created before the Steam release even came out.  Thus, Lexy's Labyrinth offers 5 broad compatibility modes:
+This ruleset has the best support by far.  Lexy's Labyrinth has three compatibility modes based on the Steam rules:
 
-**Lexy** is the default mode, represented by _all compat flags being disabled_.  It's modeled after the Steam rules, but with bugs fixed _and_ some small tweaks to avoid confusing edge cases in game behavior.  This mode also detects and automatically fixes some patterns in CCL-format levels (designed for Lynx or MS) that would break with Steam rules.
+**Lexy** is the default mode, reflected by having all compatibility flags turned off.  It's modeled after the Steam rules (which the developer considers to be canonical-ish), but with some bugs fixed and some small tweaks to fix aesthetic issues or confusing edge cases in the game's behavior.  This mode also detects and automatically fixes a few design patterns in CCL/DAT-format levels (designed for Lynx or MS) that would otherwise break under Steam rules.
 
-**Steam/CC2** mode replicates the Steam rules more faithfully, but keeps some bugfixes.  It also preserves the automatic fixes to CCL levels.
+If a level can be solved in the original Steam engine, it can _almost certainly_ be solved under Lexy rules.
 
-**Steam/CC2 (strict)** mode emulates Steam as closely as possible, bugs and all.  CCL fixes are _not_ applied, so those levels will load exactly as they were designed.  This mode is recommended for replay compatibility with Steam levels , but not for general play.
+**Steam** is a middle-ground compatibility mode for Steam.  It plays the game more faithfully, but preserves fixes for bugs that _should_ make the experience strictly better (and have very low risk of making levels unsolvable or more difficult).  It also preserves the automatic fixes to CCL levels.
 
-**Lynx** mode strives to replicate the experience of the original Lynx game.  The behavior of CC2 levels and elements in this mode is largely arbitrary.
+**Steam (strict)** adheres to Steam rules as closely as I know how, bugs and all.  This mode is intended to faithfully play back recorded solutions, but is not really recommended for general play.
 
-**Microsoft** mode only replicates the most obvious changes when playing the Microsoft version of Chip's Challenge.  It _is not and will never be_ complete; the Microsoft release was too buggy and fundamentally different to capture with mere compatibility flags.  None of the changes especially improve the gameplay, and this exists more for nostalgia purposes than anything.
 
-The _vast_ majority of levels should work under Lexy mode.  If you suspect a level is unbeatable with the default behavior (or it's listed in [[Known Broken Levels]]), try using the rules for the game it was designed for.
+## Lynx
+
+The very first iteration of the game was Chip's Challenge for the Atari Lynx, an ill-fated handheld system from the 80s.  The Steam rules are still broadly similar to the original Lynx rules, but with some changes to accommodate new puzzle elements added in CC2.
+
+Complicating the situation somewhat is that many players' experience with "Lynx" rules are actually with the Lynx mode from Tile World, a Chip's Challenge emulator written many years later and which is not perfectly bug-for-bug compatible.  Where the two diverge, Lexy's Labyrinth's **Lynx** mode prefers to target the original Lynx behavior, even at the cost of compatibility with recorded solutions.
+
+
+## Microsoft
+
+The best-known release of Chip's Challenge was the Windows port released in Microsoft Entertainment Pack 4 and later the Best of Windows Entertainment Pack (or BOWEP).  Unfortunately, this port was dramatically different from the source material — objects move discretely rather than smoothly animating (or animating at all), the rules for where monsters can step are different, and there are a number of significant bugs around movement.
+
+Lexy's Labyrinth does have an **MS** mode, but it's relatively superficial.  It should reasonably replicate the experience of playing the Microsoft port, but there are several fundamental design differences that cannot be covered by compatibility flags in any practical way.  MS compatibility is considered a low priority.
+
 
 ----
+
+The _vast_ majority of levels should work under Lexy mode.  If you suspect a level is unbeatable with the default behavior (or it's listed in [[Known Broken Levels]]), try using the rules for the game it was designed for.
 
 Please note that _no_ mode is guaranteed to be 100% compatible with any ruleset (though Steam should get pretty close), and in particular, Lexy's Labyrinth is **not** guaranteed to be suitable for speedrun purposes.  That said, bug reports are always welcome; compatibility issues will only be rejected if fixing them would require disproportionate amounts of effort to replicate very obscure behavior.
 
 You're also welcome to mix and match individual compatibility flags and see what happens, especially if you like the Lexy experience and want a particular level to work with minimal changes.
 
-# Default deviations from Steam rules
 
-The default Lexy ruleset is _very_ similar to the Steam ruleset, and can even successfully play back the vast majority of CC2 and CC2LP1 replays.  The differences are very subtle and mostly affect obscure behavior that would be surprising or feel unfair to a casual player.  The most obvious changes are:
+# Status
 
-- The game runs at 20 tics per second, like Lynx did, rather than Steam's 60.  (Wire still updates at the same rate.)  This fixes some inherent visual glitches and prevents an obscure case in Steam where a player can become unable to step off of force floors.  Note that the game always _draws_ at your monitor's refresh rate; this is only about how frequently objects interact.
+The only way to measure compatibility is against testcases.  Thankfully, the Steam releases of Chip's Challenge 1 and 2 come with "replays" (recordings of player input) embedded in all the levels, and the community has a [public archive](https://davidstolp.com/old/chips/tws/) of best known solutions to Chip's Challenge 1 for both Lynx and MS rules.  So a reasonable way to measure compatibility is by simply playing back these recordings under the appropriate mode and seeing if the level is solved by the end.  If the game doesn't behave the same way as it did when the recording was originally made, the player will generally end up in the wrong position, and either bumble around until the recording runs out or just run directly into something fatal.
 
-- The hook's behavior has been simplified; it can't "catch" on moving objects and prevent you from moving.  The advanced "hook slapping" and "monster hooking" techniques are not possible.
+Current status, as of sometime in April 2024:
 
-- Blue tanks on clone machines ignore blue button presses.
+**Steam (strict)** — Successfully plays back all 200 levels of Chip's Challenge 1, all 200 levels of Chip's Challenge 2, and 199/200 levels of [Chip's Challenge 2 Level Pack 1](https://wiki.bitbusters.club/Chip%27s_Challenge_2_Level_Pack_1).  The sole outlier is [Bringin' Down the House](https://wiki.bitbusters.club/Bringin%27_Down_the_House), a level based around using the hook on force floors.
 
-- There is no spring mining (a bug where the player can walk onto a recessed wall while pushing a block off of it).
+There is also a very large and raucous pack called CC2LP1-Voting, a collection of all 1400 levels that were submitted for possible inclusion in CC2LP1.  Many of these even rely on obscure CC2 bugs.  LL still manages to successfully play back 1328/1400, or 94.9%.
+
+**Lynx** — Successfully plays back all but 36~40 of the solutions for Chip's Challenge 1, CCLP1, CCLXP2, CCLP3, and CCLP4, a total of ~706/745 levels, or around 95%.
+
+**MS** — Absolute garbage.  Barely plays back anything but the simplest levels.
+
+
+# Lexy mode
+
+The default Lexy ruleset is _very_ similar to the Steam ruleset, and can even successfully play back the vast majority of CC2 and CC2LP1 solutions.  The differences are very subtle and mostly affect obscure behavior that would be surprising or feel unfair to a casual player.  You can find a full list by just looking for the compat flags that are turned on in Steam mode, but the most obvious changes are:
+
+- The game updates 20 times per second, like Lynx did, rather than Steam's 60.  (Wire still updates at the Steam rate.)  This fixes some inherent visual glitches and prevents an obscure issue in Steam where a player can become trapped on a force floor loop.
+
+    Note that Lexy's Labyrinth always _animates_ at your monitor's refresh rate, regardless of compatibility mode; this is only about how frequently objects interact.
+
+- The hook's behavior has been simplified; it can't "catch" on moving objects and prevent you from moving.  The advanced (and awkward) "hook slapping" and "monster hooking" techniques are not possible.
+
+- Blue tanks on clone machines don't turn around when a blue button is pressed.
+
+- Pushing a block off of a recessed wall will turn the recessed wall into a normal wall, but in some circumstances, Steam rules cause you to follow the block _onto_ the wall (so-called "[spring mining](https://wiki.bitbusters.club/Spring_mining)").  Since this causes a softlock even in the level it's named after, it's not possible in Lexy mode.
 
 - Levels in CCL format are adjusted slightly on load to make some common constructions work with CC2 rules.
-
-For full details, see the descriptions of the compatibility flags that are turned on in the Steam modes.  (Lexy mode has all flags turned off.)
 
 
 # Individual compatibility flags
