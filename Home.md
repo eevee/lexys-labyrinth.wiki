@@ -60,9 +60,11 @@ For Chip's Challenge 2 levels, you get a couple extra actions: <kbd>Q</kbd> to d
 
 Press <kbd>U</kbd> to instantly undo the state of the game, back to just before the last move you made.  This also works while paused, if timing is of the essence.
 
-_Hold_ <kbd>Z</kbd> to rewind in real time.  Normal time will resume as soon as you let go.  You can currently only rewind the last 30 seconds, but hopefully this limit will be raised or eliminated in the future.
+Hold <kbd>Z</kbd> to rewind in real time.  You can currently only rewind the last 30 seconds, but hopefully this limit will be raised or eliminated in the future.
 
 Hold <kbd>R</kbd> for a short time to restart the level.
+
+Semi-secret controls: <kbd>,</kbd> <kbd>.</kbd> advance time forwards or backwards by the smallest possible increment in step mode, or while watching a replay.
 
 All of the keyboard controls are based on the _position_ of the key, not the letter that gets typed.  So if you're on Dvorak, you're moving with <kbd>,</kbd><kbd>A</kbd><kbd>O</kbd><kbd>E</kbd>.  This means, e.g., the pause key may not be <kbd>P</kbd> on your keyboard.
 
@@ -128,6 +130,9 @@ Lexy's Labyrinth is an independent project with absolutely no connection to any 
 - [Chip's Challenge 2](https://store.steampowered.com/app/348300/Chips_Challenge_2/) on Steam
 - The [Bit Buster's Club](https://bitbusters.club/) fansite, whose extensive [wiki](https://wiki.bitbusters.club/) and [Discord](https://discord.gg/Xd4dUY9) have been absolutely indispensable
 
+----
+
+Have you tried clicking the icon in the bottom left?
 
 ----
 
