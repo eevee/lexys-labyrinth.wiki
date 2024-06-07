@@ -42,10 +42,6 @@ The very beginning of this level has a contraption with two tanks; the intended 
 
 Near the start of the level, after acquiring two red keys, you end up with two balls bouncing vertically in a path that includes an open trap.  Similar to Fireworks Factory, the intended result is that one ball passes the trap, then the next one enters the trap and gets blocked by the first, resulting in both being stuck permanently.  Under CC2 rules, they are free to bounce indefinitely, and there's not enough free space to get past them.
 
-## CCLP4 #142 ([Stratagem](https://wiki.bitbusters.club/Stratagem))
-
-The player starts on top of a heart with a beetle circling it.  Under Lexy and Steam rules, standing on an item doesn't protect the player from being trampled, so the beetle kills you before you have a chance to do anything at all.
-
 ## Chip's Challenge 1 #70 ([Nightmare](https://wiki.bitbusters.club/Nightmare))
 
 Near the upper right is a contraption where the player presses a brown button, releasing a ball that activates a fireball cloner.  Similar to Fireworks Factory, the ball bounces back into the trap it was released from, facing a wall, so under Lynx behavior it can never be released again.  Under CC2 rules, the ball will bounce back and forth forever, releasing an endless stream of fireballs and blocking the player's access to the red key.
