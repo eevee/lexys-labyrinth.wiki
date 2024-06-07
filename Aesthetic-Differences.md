@@ -1,32 +1,21 @@
-This page is about aesthetic or plot differences.  For new functionality not present in the original games, see [[Extensions]].  For how LL handles bugs and gameplay differences between CC versions, see [[Compatibility]].
+Lexy's Labyrinth is its own game, which simply happens to have exactly the same mechanics as Chip's Challenge.  As such, some of its objects are different — sometimes for flavor, sometimes for comprehensibility.
 
-The hints within levels are built into those levels, and their authors naturally assumed you're playing Chip's Challenge.  Since Lexy's Labyrinth uses its own tileset, those hints may sometimes refer to objects or the plot in confusing ways.  This page lists the glaring differences.
+Many tiles _are_ very similar to those you might find in Chip's Challenge; there are, after all, only so many ways to depict railroad tracks.  The major differences are as follows.
 
-## Plot differences
-
-CC's protagonist is Chip; CC2 adds Melinda as well.  LL's protagonists are Lexy and Cerise, who are girlfriends.
-
-Chip collects computer chips to get through a chip socket, but Lexy collects hearts to get through a...  um...  heart gate?
-
-CC1's plot is about Chip trying to impress Melinda by making his way through her clubhouse.  LL's plot is...  well, it's whatever you want it to be, but I imagine it as Cerise making puzzles for Lexy because Lexy likes puzzles.
-
-## Tile differences
-
-Chip is male, but Lexy is female, so CC2's "bathroom gender signs" have been redesigned as "no foxes/rabbits allowed" signs, which better convey that other objects can also pass them.
-
-CC1 has bugs and paramecia; these were reimagined in CC2 as ants and centipedes, respectively, though they behave the same way as before.  LL depicts them as a beetle and a millipede to bridge this gap — the millipede is meant to be reminiscent of a paramecium.
-
-CC's bear trap is depicted as a pit with a raised or lowered floor, to better convey its current state.  (The CC2 tile just does not make sense to me.)
-
-Some other tiles are depicted differently in the hopes of better indicating what they do, or occasionally just for aesthetic reasons:
-
-| CC tile | LL tile |
-| --- | --- |
-| bomb | mine |
-| walkers | molecules |
-| flippers | mermaid tail |
-| bonus flags | bonus candies |
-| purple button | pink/dawn button |
-| black button | navy/dusk button |
-| turtle | lilypad |
-| secret eye | x-ray specs |
+| MSCC | CC2 | CC name | LL | LL name | Notes |
+| --- | --- | --- | --- | --- | --- |
+| [[https://wiki.bitbusters.club/images/a/a7/Chip_S.png]] | [[https://wiki.bitbusters.club/images/d/dd/ChipS_CC2.png]] | Chip | [[/tiles/lexy.png]] | Lexy | This is Lexy, the fox.  It's her labyrinth. |
+| | [[https://wiki.bitbusters.club/images/e/eb/MelindaS_CC2.png]] | Melinda | [[/tiles/cerise.png]] | Cerise | This is Cerise, a bunny (sort of) and Lexy's girlfriend. |
+| [[https://wiki.bitbusters.club/images/2/21/Computer_chip.png]] | [[https://wiki.bitbusters.club/images/8/89/Computer_chip_%28CC2%29.png]] | computer chip | [[/tiles/heart.png]] | heart |
+| [[https://wiki.bitbusters.club/images/b/b0/Socket.png]] | [[https://wiki.bitbusters.club/images/b/bd/Socket_%28CC2%29.png]] | chip socket | [[/tiles/socket.png]] | heart gate |
+| | [[https://wiki.bitbusters.club/images/8/86/MaleOnly.png]] | male-only sign | [[/tiles/no-bunnies-sign.png]] | no bunnies sign | Lexy and Cerise are both girls, so gendered signs don't make much sense.  This also better conveys that _only_ Cerise is barred; blocks and monsters can also pass. |
+| | [[https://wiki.bitbusters.club/images/2/25/FemaleOnly.png]] | female-only sign | [[/tiles/no-foxes-sign.png]] | no foxes sign | Same idea but for Lexy. |
+| [[https://wiki.bitbusters.club/images/3/3b/Bomb.png]] | [[https://wiki.bitbusters.club/File:Bomb_(CC2).gif]] | bomb | [[/tiles/mine.png]] | mine | A lit bomb looks like it should detonate on its own.  A mine better conveys that it detonates when touched. |
+| | [[https://wiki.bitbusters.club/images/7/7d/Time_bomb_%28CC2%29.png]] | time bomb | [[/tiles/bomb.png]] | time bomb | Dynamite suggests something that can be set off from afar, but this item counts down with a timer.  So in LL, _this_ is the bomb.  Apologies for the confusion. |
+| [[https://wiki.bitbusters.club/images/f/f8/Walker_NS.png]] | [[https://wiki.bitbusters.club/images/2/2b/Walker_CC2.png]] | walker | [[/tiles/walker.png]] | molecule | I don't know what a "walker" is, but I always thought the MSCC ones looked like giant molecules, and that's not far off from how they behave. |
+| [[https://wiki.bitbusters.club/images/1/14/Flippers.png]] | [[https://wiki.bitbusters.club/images/5/58/Flippers_%28CC2%29.png]] | flippers | [[/tiles/mermaid-tail.png]] | mermaid tail | This is obviously better. |
+| | [[https://wiki.bitbusters.club/images/a/af/Lightning_bolt_%28CC2%29.png]] | lightning bolt | [[/tiles/lightning-boots.png]] | lightning boots | These activate wires while you're in contact with _the floor_, so they seem to be begging to be footwear. |
+| | [[https://wiki.bitbusters.club/images/7/71/100Flag.png]] | bonus flags | [[/tiles/bonus-100.png]] | bonus candies | Lexy loves candy, what can I say. |
+| | [[https://wiki.bitbusters.club/images/e/ea/Turtle.gif]] | turtle | [[/tiles/lilypad.png]] | lilypad | These sink after being stepped on, which seems rather unkind to do to turtles, and lilypads are a more familiar visual symbol. |
+| | [[https://wiki.bitbusters.club/images/f/f2/Secret_eye_%28CC2%29.png]] | secret eye | [[/tiles/xray-glasses.png]] | x-ray specs | A missed opportunity. |
+| [[https://wiki.bitbusters.club/images/a/a9/Trap.png]] | [[https://wiki.bitbusters.club/images/a/a5/TrapOpenCC2.png]] | trap | [[/tiles/trap.png]] | trap | The CC2 trap changes graphics to show whether it's open or closed, but the way it does so is very counter-intuitive to me.  A pitfall trap, where the floor raises up to indicate free passage, seemed much more straightforward. |
