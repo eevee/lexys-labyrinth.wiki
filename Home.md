@@ -3,58 +3,107 @@
 
 # Quick start
 
+This is a classic game about pushing blocks, dodging monsters, and finding your way to the exit.  It's like Sokoban in real time.
+
 A good place to dive in is one of these two packs:
 
 * [Lexy's Lessons](https://c.eev.ee/lexys-labyrinth/#pack=Lexy's%20Lessons) is a custom-made set for Lexy's Labyrinth that gives you a whirlwind tour of _every_ mechanic in Chip's Challenge 2.  It's a little dense, but forgiving and relatively short, and it should teach you everything you need to play any other Chip's Challenge levels.
 
 * [Level Pack 1](https://c.eev.ee/lexys-labyrinth/#pack=cclp1) is a community-made level pack intended for new players.  It was made for Chip's Challenge 1, which means it uses a much smaller set of mechanics, so there's less stuff to remember.  On the other hand, it's much longer, at just shy of 150 levels.
 
-[[/tiles/lexy.png]][[/tiles/heart.png]][[/tiles/socket.png]][[/tiles/exit.png]]
+Lexy's Labyrinth has done a bit of rebranding, so the hints embedded in levels may refer to some unfamiliar names:
 
-The goal of every level is to reach the exit!  Most levels also contain a heart socket, which you can only pass after collecting enough hearts.
+- [[/tiles/lexy.png]] "Chip" is the main character, now Lexy the fox
+- [[/tiles/cerise.png]] "Melinda" is the secondary main character, now Cerise the gelbeast
+- [[/tiles/heart.png]] "chips", the main thing you collect, are now hearts
+- [[/tiles/socket.png]] the "chip socket" is the barrier before the exit, now a heart gate
 
-[[/tiles/chomper-red.png]][[/tiles/block-dirt.png]][[/tiles/water.png]][[/tiles/stopwatch.png]]
-
-Along the way, you'll have to dodge monsters, push blocks, avoid stepping directly into deep water, and be mindful of the occasional time limit.
-
-Bear in mind that Lexy's Labyrinth has done a bit of rebranding, so the hints embedded in levels may refer to some unfamiliar names:
-
-- "Chip" is the main character, now Lexy the fox
-- "Melinda" is the secondary main character, now Cerise the gelbeast
-- "chips" are the thing you collect, now hearts
-- the "chip socket" is the barrier before the exit, now a heart socket
-
-The other differences are more minor, but see [[Aesthetic Differences]] for a complete list.
+The [[other differences|Aesthetic Differences]] are fairly minor.
 
 
-# What this is
+# Introduction
 
-Chip's Challenge has a rocky history.  The original game was made for the ill-fated Atari lynx handheld, largely forgotten by history.  It was better known by its Microsoft Windows port, which is nostalgic for a great number of us who grew up with it — but that port was clumsy to control, poorly implemented the game rules, and no longer runs on modern Windows.  A sequel was made in the early 2000's, but it became entangled in ownership issues and wasn't published until 2015 — and doesn't work in Wine (or very well on Windows).  A huge backlog of user-created levels for Chip's Challenge 1 exist, but they can't be loaded by the modern [Steam version of Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/), leaving them in an awkward limbo.  And it seems unlikely there will ever be another installment.
+Chip's Challenge has a rocky history.  The original game was made for the ill-fated Atari Lynx handheld, largely forgotten by history.  It was better known by its Microsoft Windows port, which is nostalgic for a great number of us who grew up with it — but that port didn't really do the game justice.
 
-Lexy's Labyrinth is a fan-made attempt to breathe life back into the series by bridging some of these gaps.
+A sequel, Chip's Challenge 2, was made in the early 2000's, but ownership issues prevented its release until 2015, and it can be difficult to get running (especially if you're not on Windows).
 
-- It emulates the rules of Chip's Challenge 2 and fixes some frustrating bugs — but it also supports stricter adherence to the Steam rules, the original Lynx rules, or a rough attempt at the Microsoft rules.
+A huge backlog of user-created levels for Chip's Challenge 1 exist, but they can't be loaded by the modern [Steam version of Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/), leaving them in an awkward limbo.  And it seems unlikely there will ever be another installment.
 
-- It can play the vast majority of existing user-created levels and even comes with the best of them built in, right in a web browser, anywhere, on any platform.
+Lexy's Labyrinth is a fan-made attempt to make the series more accessible by bridging some of these gaps.
 
-- And it has its own level editor, so you can try designing your own levels, playtest them with a click, and share them with a link.
+- By default, it behaves similarly to Chip's Challenge 2, but with some bugs fixed and some compromises made to keep Chip's Challenge 1 levels playable.  You shouldn't have to care what a "ruleset" is just to play some levels.  But if it does become necessary, Lexy's Labyrinth can also emulate the Steam rules or the original Lynx rules pretty faithfully.
 
-- Oh, and you can rewind/undo, so no need to worry about fat-fingering ten minutes into an [excruciatingly long level](https://wiki.bitbusters.club/Pain).
+- It has the best of the community levels built in, right in a web browser, anywhere, on any platform.  But if you want to load the original levels, or any others for that matter, you can do that too.
+
+- You can rewind/undo, so no need to worry about fat-fingering ten minutes into an [excruciatingly long level](https://wiki.bitbusters.club/Pain).  And if execution is still a problem, try step mode, where the world doesn't move until you do.
+
+- The built-in tileset includes shapes and symbols, so you don't need perfect color vision to tell a green key from a yellow one.
+
+- It has a completely original soundtrack that is pretty dang good.
+
+- It comes with a level editor, so you can try designing your own levels, playtest them with a click, and share them with nothing more than a link.  All local — no accounts, nothing to sign up for.
 
 If I may be so bold — it's the [ZDoom](https://zdoom.org/) of Chip's Challenge.
 
 I hope you enjoy!  See [[Features]] for more.
 
 
+# Controls
+
+## Keyboard
+
+Move with the arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.
+
+For Chip's Challenge 2 levels, you get a couple extra actions: <kbd>Q</kbd> to drop your oldest (leftmost) item, <kbd>E</kbd> to cycle your inventory to the left, and <kbd>C</kbd> to switch between player characters in levels that have more than one.
+
+<kbd>P</kbd> pauses the game.  <kbd>Space</kbd> resumes a paused game, starts a level without moving you, or advances the world in step mode.
+
+Press <kbd>U</kbd> to instantly undo the state of the game, back to just before the last move you made.  This also works while paused, if timing is of the essence.
+
+_Hold_ <kbd>Z</kbd> to rewind in real time.  Normal time will resume as soon as you let go.  You can currently only rewind the last 30 seconds, but hopefully this limit will be raised or eliminated in the future.
+
+Hold <kbd>R</kbd> for a short time to restart the level.
+
+All of the keyboard controls are based on the _position_ of the key, not the letter that gets typed.  So if you're on Dvorak, you're moving with <kbd>,</kbd><kbd>A</kbd><kbd>O</kbd><kbd>E</kbd>.  This means, e.g., the pause key may not be <kbd>P</kbd> on your keyboard.
+
+## Touchscreen
+
+The default controls are swipe-based — slide your finger to indicate a direction, and you'll move in that direction until you either let go or move your finger again.  (Diagonal swipes perform block slapping.)
+
+A tap-based control scheme is also available in the options — here, you simply tap and hold somewhere to move towards your finger.
+
+Other functionality is available via dedicated buttons.
+
+## Controller
+
+Most controllers should work out of the box.  Move with the d-pad or either stick.  The face buttons perform the extra actions:
+
+- Ⓐ (east button) — idle
+- Ⓑ (south button) — drop oldest item
+- Ⓨ (west button) — cycle inventory
+- Ⓧ (north button) — switch players
+
+Controller support is still new and experimental.  Notably, it only works _within_ the game, so it's not possible to pause/undo/etc. with only a controller.
+
+
+# Scoring
+
+Scoring is the same as in the original games.  Completing a level is worth 500 points, times the level's number (so beating level 7 is worth 3500 points).  Any extra time left on the clock adds 10 points per whole second; untimed levels don't get a time bonus.  Bonus candy is simply worth that number of points.
+
+You can see your scores and your total score for the pack in the "level select" dialog.  Your best time remaining on the clock, best real time, and best score are tracked separately for each level.  (These will generally all be from the same playthrough, but some Chip's Challenge 2 mechanics can cause them to diverge — for example, if you take a long detour to get a huge pile of bonus candy, you'll have a better score but a worse real time.)
+
+Additionally, if you complete a level without using any of the assistive features — undo, rewind, or step mode — a single time, you get a star ★.  Once you have a star on a level, you keep it forever, and the main screen shows how many stars you have per pack.  But also, stars don't mean anything, so feel free to ignore them entirely.
+
+
 # Caveats
 
-Because Lexy's Labyrinth tries to paper over the difference between several versions of the game, it's possible that some levels won't function correctly under the default rules.  Sorry!  See [[Known Broken Levels]] for known issues with the official levels and CCLPs.
+Because Lexy's Labyrinth tries to compromise between several versions of the game, it's possible that a small handful of levels won't function correctly under the default rules.  Sorry!  See [[Known Broken Levels]] for known issues with the official levels and CCLPs.
 
-The Microsoft port was incredibly buggy in ways that are very difficult to replicate, so it's unlikely the MS emulation will ever be faithful.  It mostly focuses on overt functional differences, like monsters running into fire.
+The Microsoft port was incredibly buggy in ways that are very difficult to replicate and mostly make the game more confusing, so while there _is_ a Microsoft emulation mode, it's unlikely to ever be completely accurate.  It mostly focuses on overt functional differences, like monsters running into fire.
 
-The community does not currently consider Lexy's Labyrinth to be scoreboard legal for speedrunning purposes.
+The emulation is still just shy of perfect, and as such, the community does not currently consider Lexy's Labyrinth to be scoreboard legal for speedrunning purposes.
 
-Chip's Challenge 2 is a complex game, and weird things may happen that nonetheless are correct behavior.  Sorry!  The default rules fix bugs, but I try not to outright change existing CC2 behavior.
+Chip's Challenge 2 is a complex game, and weird things may happen that are nonetheless correct behavior.  The default rules fix bugs, but don't alter genuine mechanics.
 
 
 # Now what?
@@ -67,9 +116,10 @@ If you're a **speedrunner** or **advanced player** — still not scoreboard lega
 
 If you want to support the original games (or, at least, play the original levels), [Chip's Challenge 1](https://store.steampowered.com/app/346850/Chips_Challenge_1/) is free on Steam, and [Chip's Challenge 2](https://store.steampowered.com/app/348300/Chips_Challenge_2/) is $5 last time I checked.  Lexy's Labyrinth can [[load and play|Loading Levels]] the levels from the commercial releases, if you prefer playing them that way.
 
-The original games are published by a tiny studio called [Niffler](http://www.niffler.co.uk/), and also have a spiritual sequel [Chuck's Challenge 3D](https://store.steampowered.com/app/262590/Chucks_Challenge_3D_2020/), named for the original designer, Chuck Sommerville.  (Lexy's Labyrinth does _not_ emulate CC3D, but it does have experimental support for some tiles similar to ones in that game.)
+The original games are published by [Niffler](http://www.niffler.co.uk/), and also have a spiritual sequel [Chuck's Challenge 3D](https://store.steampowered.com/app/262590/Chucks_Challenge_3D_2020/), named for the original designer, Chuck Sommerville.  (Lexy's Labyrinth does _not_ emulate CC3D, but it does have experimental support for some tiles similar to ones in that game.)
 
 Lexy's Labyrinth is an independent project with absolutely no connection to any of these rightsholders.
+
 
 # See also
 
